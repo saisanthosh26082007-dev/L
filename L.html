@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Made by Sai Santhosh for Balli — A Love Journey</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: linear-gradient(120deg,#0f172a 0%,#1e293b 50%,#0f172a 100%);
+      --accent: #ff6b9a;
+      --accent2: #ffd166;
+      --glass: rgba(255,255,255,0.06);
+      --text: #e6eef8;
+      --muted: rgba(230,238,248,0.65);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Montserrat,system-ui,Arial,sans-serif;background:var(--bg1);color:var(--text);}
+    .app{height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+    .card{width:min(1100px,96vw);height:min(760px,94vh);background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:18px;box-shadow:0 10px 40px rgba(2,6,23,0.6);overflow:hidden;position:relative;border:1px solid rgba(255,255,255,0.04)}
+
+    /* pages layout */
+    .pages{height:100%;display:grid;grid-template-columns:1fr 360px}
+    .left{padding:48px 40px;display:flex;flex-direction:column;gap:18px}
+    .right{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:28px;border-left:1px solid rgba(255,255,255,0.02);display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+    /* big title area */
+    .headline{font-size:28px;font-weight:700;letter-spacing:0.2px}
+    .sub{color:var(--muted);font-size:14px;margin-top:6px}
+
+    /* carousel sections */
+    .slides{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+    .slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-right:40px;gap:18px;padding-left:12px;transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .5s}
+    .slide.hidden{opacity:0;transform:translateX(80px);pointer-events:none}
+
+    .big-line{font-size:40px;font-weight:900;line-height:1.02}
+    .cute{font-family:'Great Vibes',cursive;color:var(--accent);font-size:46px}
+    .para{font-size:18px;color:var(--muted);max-width:680px}
+
+    .controls{display:flex;gap:12px;align-items:center;margin-top:18px}
+    .btn{background:linear-gradient(90deg,var(--accent),#ff9ab8);border:none;padding:10px 18px;border-radius:12px;color:white;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(255,107,154,0.12);transition:transform .15s}
+    .btn:active{transform:translateY(2px)}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text);padding:8px 12px;border-radius:10px}
+
+    /* right column: progress + preview */
+    .progress{width:100%;display:flex;flex-direction:column;gap:12px}
+    .dot-row{display:flex;gap:8px}
+    .dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.06);cursor:pointer}
+    .dot.active{box-shadow:0 0 0 6px rgba(255,107,154,0.08);background:linear-gradient(90deg,var(--accent),#ff9ab8)}
+
+    .preview{margin-top:10px;background:var(--glass);padding:16px;border-radius:12px;width:100%;min-height:160px;display:flex;align-items:center;justify-content:center;opacity:0.98}
+    .preview p{color:var(--muted);text-align:center}
+
+    /* final large message */
+    .final{display:flex;align-items:center;justify-content:center;height:100%;width:100%;flex-direction:column}
+    .final .huge{font-family:'Great Vibes',cursive;font-size:120px;letter-spacing:2px;color:var(--accent);text-shadow:0 10px 40px rgba(255,107,154,0.16)}
+    .small-note{margin-top:10px;color:var(--muted)}
+
+    /* typing effect for lines */
+    .type{font-weight:600;font-size:22px;color:white;min-height:34px}
+
+    /* floating hearts */
+    .heart{position:absolute;left:50%;top:10%;opacity:0.06;transform:translateX(-50%);font-size:200px;pointer-events:none}
+
+    /* custom cursor */
+    .cursor{position:fixed;top:0;left:0;width:22px;height:22px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .12s,height .12s,opacity .12s;z-index:9999}
+    .cursor.inner{width:8px;height:8px;background:rgba(255,255,255,0.9);border-radius:50%;box-shadow:0 0 20px rgba(255,107,154,0.15)}
+    .cursor.outer{border:2px solid rgba(255,255,255,0.06);width:36px;height:36px}
+
+    /* watermark */
+    .watermark{position:fixed;left:22px;bottom:14px;font-size:13px;color:rgba(255,255,255,0.55);background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:6px 10px;border-radius:10px;backdrop-filter: blur(4px);pointer-events:none;z-index:999}
+
+    /* responsive */
+    @media (max-width:900px){
+      .pages{grid-template-columns:1fr}
+      .right{display:none}
+      .card{height:94vh}
+      .big-line{font-size:32px}
+      .final .huge{font-size:72px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card" id="card">
+      <div class="pages">
+        <div class="left">
+          <div>
+            <div class="headline">A little website, a big heart</div>
+            <div class="sub">Click <strong>Next</strong> to travel through short pages. Each page carries a tiny love note — and at every moment you'll see the maker's name.</div>
+          </div>
+
+          <div class="slides" id="slides">
+
+            <!-- Slide 1 -->
+            <section class="slide" data-i="0">
+              <div class="big-line">For you, Balli <span class="cute">❤️</span></div>
+              <div class="type" id="type-0"></div>
+              <p class="para">I wrote this as little pages so each memory has its own space. Tap <em>Next</em> and read along.</p>
+              <div class="controls">
+                <button class="btn" id="next">Next</button>
+                <button class="ghost" id="prev" disabled>Previous</button>
+              </div>
+            </section>
+
+            <!-- Slide 2 -->
+            <section class="slide hidden" data-i="1">
+              <div class="big-line">Why I loved you</div>
+              <div class="type" id="type-1"></div>
+              <p class="para">Your eyes — a little galaxy. Your laugh — a sudden sunrise. Little things that grew into everything.</p>
+              <div class="controls">
+                <button class="btn" id="next2">Next</button>
+                <button class="ghost" id="prev2">Previous</button>
+              </div>
+            </section>
+
+            <!-- Slide 3 -->
+            <section class="slide hidden" data-i="2">
+              <div class="big-line">The tiny things</div>
+              <div class="type" id="type-2"></div>
+              <p class="para">How you tilt your head when you listen. How you forget to close the book. How little widows of silence became my favorite songs.</p>
+              <div class="controls">
+                <button class="btn" id="next3">Next</button>
+                <button class="ghost" id="prev3">Previous</button>
+              </div>
+            </section>
+
+            <!-- Slide 4 (final) -->
+            <section class="slide hidden final" data-i="3">
+              <div class="huge">I ❤️ YOU</div>
+              <div class="small-note">Always and a little more each day</div>
+              <div style="margin-top:28px"><button class="btn" id="restart">Restart</button></div>
+            </section>
+
+          </div>
+
+        </div>
+
+        <aside class="right">
+          <div class="progress">
+            <div style="font-weight:700">Pages</div>
+            <div class="dot-row" id="dots">
+              <div class="dot active" data-i="0"></div>
+              <div class="dot" data-i="1"></div>
+              <div class="dot" data-i="2"></div>
+              <div class="dot" data-i="3"></div>
+            </div>
+            <div class="preview" id="preview"><p>Preview — short snippet of the current page will appear here.</p></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="heart">❤</div>
+    </div>
+  </div>
+
+  <!-- cursor elements -->
+  <div class="cursor outer" id="cursor-outer"></div>
+  <div class="cursor inner" id="cursor-inner"></div>
+  <div class="watermark">Made by Sai Santhosh for Balli</div>
+
+  <script>
+    // Simple SPA navigation
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    const preview = document.getElementById('preview');
+    let idx = 0;
+
+    function show(i){
+      idx = i;
+      slides.forEach(s=> s.classList.toggle('hidden', Number(s.dataset.i)!==i));
+      dots.forEach(d=> d.classList.toggle('active', Number(d.dataset.i)===i));
+      // update preview text
+      const text = slides[i].querySelector('.big-line')?.innerText || '';
+      preview.innerHTML = `<p>${text}<br><small style="color:var(--muted)">Page ${i+1} of ${slides.length}</small></p>`;
+      // disable/enable prev buttons
+      document.querySelectorAll('.ghost').forEach(b=> b.disabled = (i===0));
+      // run typewriter for the current slide (if any)
+      runType(i);
+    }
+
+    // wire dots
+    dots.forEach(d=> d.addEventListener('click', ()=> show(Number(d.dataset.i))));
+
+    // buttons
+    document.getElementById('next').addEventListener('click', ()=> show(1));
+    document.getElementById('next2').addEventListener('click', ()=> show(2));
+    document.getElementById('next3').addEventListener('click', ()=> show(3));
+    document.getElementById('prev').addEventListener('click', ()=> show(0));
+    document.getElementById('prev2').addEventListener('click', ()=> show(1));
+    document.getElementById('prev3').addEventListener('click', ()=> show(2));
+    document.getElementById('restart').addEventListener('click', ()=> show(0));
+
+    // Typewriter messages for each slide (customize as you like)
+    const messages = [
+      "Hi Balli — this small journey is for you. A few lines, a few smiles.",
+      "Because your eyes tell stories my words never could.",
+      "Because tiny things — your laugh, your head tilt, the way you hum — turned ordinary days into home."
+    ];
+
+    let typingTimers = {};
+    function runType(i){
+      // only for slides that have type elements
+      const el = document.getElementById('type-'+i);
+      if(!el) return;
+      el.textContent = '';
+      if(typingTimers[i]){ clearInterval(typingTimers[i]); }
+      const msg = messages[i] || '';
+      let pos = 0;
+      typingTimers[i] = setInterval(()=>{
+        el.textContent = msg.slice(0,pos+1);
+        pos++;
+        if(pos>=msg.length) clearInterval(typingTimers[i]);
+      }, 28);
+    }
+
+    show(0);
+
+    // custom cursor behaviour
+    const outer = document.getElementById('cursor-outer');
+    const inner = document.getElementById('cursor-inner');
+    let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2;
+    document.addEventListener('mousemove', e=>{
+      mouseX = e.clientX; mouseY = e.clientY;
+      inner.style.left = mouseX + 'px'; inner.style.top = mouseY + 'px';
+      outer.style.left = mouseX + 'px'; outer.style.top = mouseY + 'px';
+    });
+    // expand cursor on clickable elements
+    function hoverify(){
+      document.querySelectorAll('button, .dot').forEach(el=>{
+        el.addEventListener('mouseenter', ()=>{
+          outer.style.transform = 'translate(-50%,-50%) scale(1.5)'; outer.style.opacity = '0.9';
+          inner.style.transform = 'translate(-50%,-50%) scale(0.6)';
+        });
+        el.addEventListener('mouseleave', ()=>{
+          outer.style.transform = 'translate(-50%,-50%) scale(1)'; outer.style.opacity = '1';
+          inner.style.transform = 'translate(-50%,-50%) scale(1)';
+        });
+      });
+    }
+    hoverify();
+
+    // tiny hearts animation spawn
+    const card = document.getElementById('card');
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.textContent = '❤';
+      h.style.position='absolute';
+      h.style.left = Math.random()*80 + '%';
+      h.style.bottom = '-20px';
+      h.style.opacity = 0.9;
+      h.style.fontSize = (12+Math.random()*36)+'px';
+      h.style.pointerEvents='none';
+      h.style.transform = 'translateY(0)';
+      h.style.transition = 'all 3s ease-out';
+      card.appendChild(h);
+      requestAnimationFrame(()=>{
+        h.style.bottom = (60+Math.random()*60)+'%';
+        h.style.opacity = 0;
+        h.style.transform = 'translateY(-20px) rotate('+ (Math.random()*60-30) +'deg)';
+      });
+      setTimeout(()=> h.remove(),3200);
+    }
+    setInterval(spawnHeart, 1400);
+
+    // keyboard navigation
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowRight') show(Math.min(idx+1,slides.length-1));
+      if(e.key === 'ArrowLeft') show(Math.max(idx-1,0));
+    });
+
+    // allow user to easily edit the messages: attach to window
+    window._LOVE_SITE = {
+      setMessage(i, text){ messages[i]=text; if(i===idx) runType(i);} ,
+      goto(i){ show(i);} ,
+      getMessages(){ return messages; }
+    };
+
+  </script>
+</body>
+</html>
